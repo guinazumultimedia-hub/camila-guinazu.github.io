@@ -55,88 +55,8 @@ if (canvasBg) {
 
 }
 
-
 // =============================
-// MENU HAMBURGUESA
-// =============================
-
-const toggle = document.querySelector(".menu-toggle");
-const nav = document.querySelector(".nav-links");
-const links = document.querySelectorAll(".nav-links a");
-
-toggle.addEventListener("click", () => {
-  nav.classList.toggle("active");
-  toggle.classList.toggle("active");
-});
-
-links.forEach(link => {
-  link.addEventListener("click", () => {
-    nav.classList.remove("active");
-    toggle.classList.remove("active");
-  });
-});
-
-
-// =============================
-// ANIMACIÓN SOBRE MI
-// =============================
-
-const texto = document.querySelector(".texto-inicio");
-const foto = document.querySelector(".foto-inicio");
-const sobreContenido = document.querySelector(".sobre-contenido");
-
-if (texto && foto && sobreContenido) {
-
-  const observerSobreMi = new IntersectionObserver(entries => {
-
-    entries.forEach(entry => {
-
-      if (entry.isIntersecting) {
-        texto.classList.add("visible");
-        foto.classList.add("visible");
-      }
-
-    });
-
-  });
-
-  observerSobreMi.observe(sobreContenido);
-
-}
-
-
-// =============================
-// PROGRAMAS
-// =============================
-
-const programas = document.querySelectorAll(".logo-item");
-const tituloProgramas = document.querySelector(".titulo-programas");
-
-if (programas.length > 0 && tituloProgramas) {
-
-  const observerProgramas = new IntersectionObserver(entries => {
-
-    entries.forEach(entry => {
-
-      if (entry.isIntersecting) {
-
-        programas.forEach(logo => {
-          logo.classList.add("visible");
-        });
-
-      }
-
-    });
-
-  });
-
-  observerProgramas.observe(tituloProgramas);
-
-}
-
-
-// =============================
-// PROYECTOS
+// WORK
 // =============================
 
 const items = document.querySelectorAll(".item");
@@ -165,37 +85,97 @@ if (items.length > 0 && preview) {
 
 }
 
+// =============================
+// CARROUSEL
+// =============================
+
+const track = document.querySelector('.social-track');
+const prev = document.querySelector('.carousel-arrow.prev');
+const next = document.querySelector('.carousel-arrow.next');
+const current = document.querySelector('.current-slide');
+const total = document.querySelector('.total-slides');
+
+if (track && prev && next) {
+  const slides = Array.from(track.querySelectorAll('img'));
+
+  let index = 0;
+
+  total.textContent = String(slides.length).padStart(2, '0');
+
+  function updateCarousel() {
+    const slide = slides[index];
+
+    track.scrollTo({
+      left: slide.offsetLeft - track.offsetLeft,
+      behavior: 'smooth'
+    });
+
+    current.textContent = String(index + 1).padStart(2, '0');
+  }
+
+  next.addEventListener('click', () => {
+    index = (index + 1) % slides.length;
+    updateCarousel();
+  });
+
+  prev.addEventListener('click', () => {
+    index = (index - 1 + slides.length) % slides.length;
+    updateCarousel();
+  });
+}
 
 // =============================
-// FORMULARIO
+// MENU HAMBURGUESA
 // =============================
 
-const form = document.querySelector(".form-contacto");
-const mensaje = document.getElementById("mensaje-exito");
+const menuToggle = document.getElementById("menu-toggle");
+const navLinks = document.getElementById("nav-links");
 
-if (form && mensaje) {
+if (menuToggle && navLinks) {
 
-  form.addEventListener("submit", function (e) {
+  menuToggle.addEventListener("click", () => {
 
-    e.preventDefault();
+    const isOpen = navLinks.classList.toggle("active");
 
-    const data = new FormData(form);
+    menuToggle.classList.toggle("active", isOpen);
 
-    fetch(form.action, {
-      method: "POST",
-      body: data
-    })
-      .then(() => {
+    menuToggle.setAttribute("aria-expanded", isOpen);
+    menuToggle.setAttribute(
+      "aria-label",
+      isOpen ? "Cerrar menú" : "Abrir menú"
+    );
 
-        mensaje.style.display = "block";
-        mensaje.style.opacity = "1";
+  });
 
-        form.reset();
+  // Cerrar al seleccionar una sección
 
-      })
-      .catch(() => {
-        alert("Hubo un error al enviar el mensaje.");
-      });
+  navLinks.querySelectorAll("a").forEach(link => {
+
+    link.addEventListener("click", () => {
+
+      navLinks.classList.remove("active");
+      menuToggle.classList.remove("active");
+
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Abrir menú");
+
+    });
+
+  });
+
+  // Cerrar con Escape
+
+  document.addEventListener("keydown", (event) => {
+
+    if (event.key === "Escape") {
+
+      navLinks.classList.remove("active");
+      menuToggle.classList.remove("active");
+
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Abrir menú");
+
+    }
 
   });
 
