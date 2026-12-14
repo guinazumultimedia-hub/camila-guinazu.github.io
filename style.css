@@ -79,6 +79,11 @@ footer {
   pointer-events: none;
 }
 
+.symbol {
+  font-family: "Arial", sans-serif;
+  font-variant-emoji: text;
+}
+
 /* ==========================================
    02. TEXTURA DE FONDO
 ========================================== */
