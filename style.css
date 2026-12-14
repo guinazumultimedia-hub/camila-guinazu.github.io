@@ -3391,10 +3391,10 @@ p {
   }
 
   .item[data-img="Fotos/Sixes/Portada.jpg"]::before {
-  background-image: url("Fotos/sixes-challenge.png");
+  background-image: url("Fotos/Sixes-Challenge.png");
   }
 
-  .item[data-img="Fotos/Charlie-XCX"]::before {
+  .item[data-img="Fotos/Charli-XCX"]::before {
     background-image: url("Fotos/Charli-XCX.png");
   }
 
