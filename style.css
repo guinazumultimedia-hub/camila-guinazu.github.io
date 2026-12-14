@@ -1207,7 +1207,7 @@ p {
     background-image: url("Fotos/Batting-Caos.png");
   }
 
-  .item[data-img="Fotos/sixes-challenge.png"]::before {
+  .item[data-img="Fotos/Sixes-Challenge.png"]::before {
     background-image: url("Fotos/Sixes-Challenge.png");
   }
 
@@ -1223,7 +1223,7 @@ p {
     background-image: url("Fotos/The Weeknd/The_Weeknd_Horizontal.png");
   }
 
-  .item[data-img="Fotos/charli-xcx.png"]::before {
+  .item[data-img="Fotos/Charli-XCX.png"]::before {
     background-image: url("Fotos/Charli-XCX.png");
   }
 
